@@ -1,0 +1,63 @@
+{
+  "name": "langgraph-agent-lab",
+  "dockerComposeFile": [".docker/docker-compose.yml"],
+  "service": "agent_lab",
+  "workspaceFolder": "/app",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "aaron-bond.better-comments",
+        "davidanson.vscode-markdownlint",
+        "dbaeumer.vscode-eslint",
+        "eamodio.gitlens",
+        "eeyore.yapf",
+        "esbenp.prettier-vscode",
+        "irongeek.vscode-env",
+        "ms-azuretools.vscode-docker",
+        "ms-python.isort",
+        "ms-python.pylint",
+        "ms-python.python",
+        "streetsidesoftware.code-spell-checker",
+        "streetsidesoftware.code-spell-checker-spanish",
+        "yzhang.markdown-all-in-one"
+      ],
+      "settings": {
+        "cSpell.files": ["**/*.md", "**/*.yml"],
+        "editor.codeActionsOnSave": {
+          "source.fixAll.markdownlint": "explicit",
+          "source.organizeImports": "explicit"
+        },
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true,
+        "editor.formatOnPaste": true,
+        "editor.insertSpaces": true,
+        "git.autoRepositoryDetection": true,
+        "git.openRepositoryInParentFolders": "always",
+        "json.format.enable": true,
+        "[json]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[markdown]": {
+          "editor.formatOnSave": true,
+          "editor.formatOnPaste": true
+        },
+        "python.analysis.typeCheckingMode": "basic",
+        "python.analysis.extraPaths": ["."],
+        "python.testing.pytestEnabled": true,
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "[python]": {
+          "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+          },
+          "editor.formatOnSaveMode": "file",
+          "editor.formatOnSave": true,
+          "editor.defaultFormatter": "eeyore.yapf"
+        },
+        "yapf.interpreter": ["/usr/local/bin/python"]
+      }
+    }
+  },
+  "initializeCommand": "chmod +x .docker/initialize.sh && .docker/initialize.sh",
+  "postCreateCommand": "chmod +x .docker/entrypoint.sh && .docker/entrypoint.sh",
+  "forwardPorts": [2024]
+}

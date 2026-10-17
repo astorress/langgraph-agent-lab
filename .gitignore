@@ -1,0 +1,27 @@
+# Dependencies
+node_modules
+*__pycache__
+*.pyc
+.venv
+
+# Environment
+.envs/*
+!.envs/.gitignore
+!.envs/config.env.example
+.env
+
+# Local artifacts
+data/local/
+.coverage
+.pytest_cache
+htmlcov
+.langgraph_api
+.ruff_cache
+
+*.vscode
+*.DS_Store
+tmp
+*.bkp
+*.pem
+*.key
+id_rsa*

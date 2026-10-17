@@ -1,0 +1,25 @@
+{
+  "name": "langgraph-agent-lab",
+  "devDependencies": {
+    "@cspell/dict-es-es": "^3.0.8",
+    "@eslint/js": "^10.0.1",
+    "cspell": "^10.3.5",
+    "eslint": "^10.9.1",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.12.0",
+    "prettier": "^3.9.9"
+  },
+  "scripts": {
+    "agent": "python3 -m src.agent.main",
+    "memory": "python3 -m src.agent.memory",
+    "studio": "langgraph dev --host 0.0.0.0 --no-browser",
+    "test": "python3 -m pytest",
+    "format": "prettier --write . && yapf -i -r src tests && python3 -m isort src tests",
+    "format:check": "prettier --check . && yapf --diff -r src tests && python3 -m isort --check-only src tests",
+    "lint": "pylint src tests && eslint .",
+    "spell": "cspell --no-progress",
+    "secrets": "gitleaks detect --source . --no-banner -v"
+  },
+  "author": "Sebastian Torres",
+  "license": "ISC"
+}

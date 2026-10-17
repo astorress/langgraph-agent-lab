@@ -1,0 +1,39 @@
+services:
+  agent_lab:
+    container_name: 'LangGraphAgentLab'
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile
+      target: img-dev
+    volumes:
+      - ..:/app
+      - agent-lab-bashhistory:/commandhistory
+    env_file:
+      - path: ../.envs/config.env
+        required: false
+    ports:
+      - '2024:2024' # langgraph dev (LangGraph Studio)
+    working_dir: /app
+    restart: unless-stopped
+    command:
+      - /bin/sh
+      - -c
+      - sleep infinity
+
+  agent:
+    # One-off run of the slim runtime image: docker compose --profile run run --rm agent
+    profiles: ['run']
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile
+      target: img-app
+    env_file:
+      - path: ../.envs/config.env
+        required: false
+    volumes:
+      - ../data/local:/app/data/local
+    stdin_open: true
+    tty: true
+
+volumes:
+  agent-lab-bashhistory:
