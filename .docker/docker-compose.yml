@@ -1,3 +1,5 @@
+name: langgraph-agent-lab
+
 services:
   agent_lab:
     container_name: 'LangGraphAgentLab'
